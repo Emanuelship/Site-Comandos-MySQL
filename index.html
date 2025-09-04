@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guia de Comandos SQL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Guia de Comandos SQL</h1>
+      <p>Comandos essenciais para bancos de dados relacionais</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DDL -->
+    <section>
+      <h2>Definição de Dados (DDL)</h2>
+
+      <div class="logic-group">
+        <div class="logic-card">
+          <h3>CREATE DATABASE</h3>
+          <p>Cria um novo banco de dados no sistema.</p>
+          <code>CREATE DATABASE sistema_estoque;</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>USE</h3>
+          <p>Seleciona qual banco será usado para os comandos seguintes.</p>
+          <code>USE sistema_estoque;</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>CREATE TABLE</h3>
+          <p>Cria uma nova tabela com colunas e tipos de dados definidos.</p>
+<code>CREATE TABLE produtos (
+  id INT PRIMARY KEY,
+  nome VARCHAR(100),
+  preco DECIMAL(10,2)
+);</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>ALTER TABLE</h3>
+          <p>Altera a estrutura da tabela, como adicionar colunas.</p>
+          <code>ALTER TABLE produtos ADD estoque INT;</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>DROP COLUMN</h3>
+          <p>Remove uma coluna da tabela.</p>
+          <code>ALTER TABLE produtos DROP COLUMN estoque;</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>DESCRIBE</h3>
+          <p>Mostra a estrutura da tabela: colunas, tipos e restrições.</p>
+          <code>DESCRIBE produtos;</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- DML -->
+    <section>
+      <h2>Manipulação de Dados (DML)</h2>
+
+      <div class="logic-group">
+        <div class="logic-card">
+          <h3>INSERT INTO</h3>
+          <p>Insere novos registros na tabela.</p>
+<code>INSERT INTO produtos (id, nome, preco)  
+VALUES (1, 'Teclado', 89.99);</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>UPDATE</h3>
+          <p>Atualiza dados de registros existentes.</p>
+<code>UPDATE produtos  
+SET preco = 99.90  
+WHERE id = 1;</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>DELETE FROM</h3>
+          <p>Remove registros da tabela com base em uma condição.</p>
+<code>DELETE FROM produtos  
+WHERE id = 1;</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <section>
+      <h2>Cláusulas de Filtro</h2>
+
+      <div class="logic-group">
+        <div class="logic-card">
+          <h3>WHERE</h3>
+          <p>Aplica uma condição para filtrar os resultados.</p>
+<code>SELECT * FROM produtos  
+WHERE preco &gt; 50;</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>LIKE</h3>
+          <p>Busca por padrões de texto (parcial).</p>
+<code>SELECT * FROM produtos  
+WHERE nome LIKE 'Tecl%';</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operadores Lógicos -->
+    <section>
+      <h2>Operadores Lógicos</h2>
+
+      <div class="logic-group">
+        <div class="logic-card">
+          <h3>AND</h3>
+          <p>Ambas as condições devem ser verdadeiras.</p>
+<code>SELECT * FROM produtos  
+WHERE preco &gt; 50  
+AND nome LIKE 'T%';</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>OR</h3>
+          <p>Pelo menos uma das condições deve ser verdadeira.</p>
+<code>SELECT * FROM produtos  
+WHERE preco &gt; 50  
+OR nome LIKE 'T%';</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>NOT</h3>
+          <p>Inverte a condição.</p>
+<code>SELECT * FROM produtos  
+WHERE NOT nome LIKE 'T%';</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultas -->
+    <section>
+      <h2>Consultas e Relacionamentos</h2>
+
+      <div class="logic-group">
+        <div class="logic-card">
+          <h3>SELECT</h3>
+          <p>Consulta dados de uma ou mais colunas de uma tabela.</p>
+<code>SELECT nome, preco FROM produtos;</code>
+        </div>
+
+        <div class="logic-card">
+          <h3>JOIN</h3>
+          <p>Relaciona tabelas com base em chaves estrangeiras.</p>
+<code>SELECT clientes.nome, pedidos.valor  
+FROM clientes  
+JOIN pedidos ON clientes.id = pedidos.cliente_id;</code>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
